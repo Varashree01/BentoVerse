@@ -95,6 +95,7 @@ Explore BentoVerse's immersive 3D spatial operating system through different spo
 <img src="./src/Cricket_system.png" alt="Cricket System" width="100%"/>
 
 Navigate through the Cricket universe with tournaments, matches, and prediction markets visualized in 3D.
+Checkout PNG file in the repo
 
 </td>
 
@@ -105,6 +106,7 @@ Navigate through the Cricket universe with tournaments, matches, and prediction 
 <img src="./src/football_system.png" alt="Football System" width="100%"/>
 
 Explore football leagues as planets, matches as moons, and prediction markets as satellites.
+Checkout PNG file in the repo
 
 </td>
 </tr>
