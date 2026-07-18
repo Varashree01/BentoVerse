@@ -1,0 +1,100 @@
+[
+  {
+    "id": "cricket",
+    "name": "Cricket System",
+    "agentName": "GullyBot-9000",
+    "agentAvatar": "🏏",
+    "agentGreeting": "Howzzat! I am GullyBot, your AI Cricket expert. Ask me about pitch conditions, player match-ups, or IPL odds details.",
+    "position": [-16, 0, -10],
+    "color": "#f59e0b",
+    "planets": [
+      {
+        "id": "ipl",
+        "name": "IPL Planet",
+        "description": "The Indian Premier League tournament core.",
+        "position": [8, 0, 0],
+        "color": "#eab308",
+        "moons": [
+          {
+            "id": "mi-vs-csk",
+            "name": "MI vs CSK",
+            "date": "Today, 19:30",
+            "position": [2.5, 0.5, 0],
+            "satellites": [
+              { "id": "mi-winner", "name": "Match Winner: MI", "type": "WINNER", "oddsYes": 1.65, "oddsNo": 2.3, "poolYes": 15400, "poolNo": 11000, "status": "ACTIVE" },
+              { "id": "mi-csk-runs", "name": "Total Match Runs > 340.5", "type": "OVER_UNDER", "oddsYes": 1.9, "oddsNo": 1.9, "poolYes": 8200, "poolNo": 8200, "status": "ACTIVE" }
+            ]
+          },
+          {
+            "id": "rcb-vs-kkr",
+            "name": "RCB vs KKR",
+            "date": "Tomorrow, 19:30",
+            "position": [-1.8, -0.8, 1.8],
+            "satellites": [
+              { "id": "rcb-winner", "name": "Match Winner: RCB", "type": "WINNER", "oddsYes": 2.1, "oddsNo": 1.75, "poolYes": 9000, "poolNo": 11200, "status": "ACTIVE" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "football",
+    "name": "Football System",
+    "agentName": "GafferAI",
+    "agentAvatar": "⚽",
+    "agentGreeting": "Tactical breakdown ready. I am GafferAI, analyzing the European football solar system. Ask about line-ups, weather, or dynamic odds.",
+    "position": [0, 0, 16],
+    "color": "#10b981",
+    "planets": [
+      {
+        "id": "premier-league",
+        "name": "EPL Planet",
+        "description": "English Premier League match clusters.",
+        "position": [0, 0, -8],
+        "color": "#3b82f6",
+        "moons": [
+          {
+            "id": "ars-vs-che",
+            "name": "Arsenal vs Chelsea",
+            "date": "Today, 22:00",
+            "position": [0, 1.8, 2.5],
+            "satellites": [
+              { "id": "ars-winner", "name": "Match Winner: Arsenal", "type": "WINNER", "oddsYes": 1.85, "oddsNo": 2.05, "poolYes": 32000, "poolNo": 29000, "status": "ACTIVE" },
+              { "id": "ars-che-goals", "name": "Total Goals > 2.5", "type": "OVER_UNDER", "oddsYes": 1.7, "oddsNo": 2.15, "poolYes": 15000, "poolNo": 12000, "status": "ACTIVE" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esports",
+    "name": "Esports System",
+    "agentName": "ViperAI",
+    "agentAvatar": "🎮",
+    "agentGreeting": "GG! ViperAI logged in. Analyzing CS2 and Valorant bracket projections. Throw your questions about team compositions and odds.",
+    "position": [16, 0, -10],
+    "color": "#a855f7",
+    "planets": [
+      {
+        "id": "vct-champions",
+        "name": "VCT Planet",
+        "description": "Valorant Champions Tour matches.",
+        "position": [-8, 0, 0],
+        "color": "#ec4899",
+        "moons": [
+          {
+            "id": "fnc-vs-sen",
+            "name": "Fnatic vs Sentinels",
+            "date": "July 20, 18:00",
+            "position": [-2.2, 0.4, -1.5],
+            "satellites": [
+              { "id": "fnc-winner", "name": "Match Winner: Fnatic", "type": "WINNER", "oddsYes": 1.95, "oddsNo": 1.85, "poolYes": 45000, "poolNo": 48000, "status": "ACTIVE" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

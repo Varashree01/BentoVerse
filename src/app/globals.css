@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020205;
+  --foreground: #f8fafc;
+  --card-bg: rgba(6, 6, 14, 0.35);
+  --card-border: rgba(255, 255, 255, 0.08);
+  
+  --color-cyan-glow: #06b6d4;
+  --color-magenta-glow: #ec4899;
+  --color-violet-glow: #8b5cf6;
+  --color-amber-glow: #f59e0b;
+}
+
+@theme {
+  --color-bg-dark: #020205;
+  --color-hud-bg: rgba(6, 6, 14, 0.35);
+  --color-hud-border: rgba(255, 255, 255, 0.08);
+  
+  --font-sans: "Outfit", "Inter", var(--font-geist-sans), sans-serif;
+  --font-mono: "Fira Code", var(--font-geist-mono), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden; /* Prevent native scroll to keep Spatial OS feel */
+  font-family: var(--font-sans);
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Glassmorphism Styles */
+.glass-hud {
+  background: rgba(4, 4, 10, 0.4);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.glass-hud-cyan {
+  border-color: rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.1), inset 0 0 15px rgba(6, 182, 212, 0.05);
+}
+
+.glass-hud-magenta {
+  border-color: rgba(236, 72, 153, 0.2);
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.1), inset 0 0 15px rgba(236, 72, 153, 0.05);
+}
+
+.glass-hud-violet {
+  border-color: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.1), inset 0 0 15px rgba(139, 92, 246, 0.05);
+}
+
+.glass-hud-amber {
+  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.1), inset 0 0 15px rgba(245, 158, 11, 0.05);
+}
+
+/* Hologram Scanning Line Effect */
+.hologram-scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Sci-fi targeting grid decoration */
+.hud-target-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.hud-target-top-left {
+  top: 4px;
+  left: 4px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.hud-target-top-right {
+  top: 4px;
+  right: 4px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.hud-target-bottom-left {
+  bottom: 4px;
+  left: 4px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.hud-target-bottom-right {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Floating & Orbit Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbars for HUD panels */
+.hud-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hud-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hud-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.hud-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Neon glow texts */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+}
+
+.text-glow-violet {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+}

@@ -1,0 +1,61 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Profile {
+  id              String             @id @default(uuid())
+  walletAddress   String             @unique
+  username        String             @unique
+  reputationScore Int                @default(100)
+  createdAt       DateTime           @default(now())
+  predictions     PredictionRecord[]
+  colonies        ColonyMember[]
+}
+
+model PredictionRecord {
+  id            String   @id @default(uuid())
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  marketAddress String   // Bento SDK market contract address
+  sport         String
+  tournament    String
+  matchName     String
+  marketName    String
+  betType       String   // e.g. "YES", "NO"
+  amountStaked  Float
+  payout        Float?
+  status        String   // "ACTIVE", "WON", "LOST"
+  createdAt     DateTime @default(now())
+}
+
+model Colony {
+  id          String         @id @default(uuid())
+  name        String
+  planetSeed  String         // Seed used to generate the 3D planet texture
+  creatorId   String
+  createdAt   DateTime       @default(now())
+  members     ColonyMember[]
+  chats       ColonyChat[]
+}
+
+model ColonyMember {
+  id        String   @id @default(uuid())
+  colonyId  String
+  colony    Colony   @relation(fields: [colonyId], references: [id], onDelete: Cascade)
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  joinedAt  DateTime @default(now())
+}
+
+model ColonyChat {
+  id        String   @id @default(uuid())
+  colonyId  String
+  colony    Colony   @relation(fields: [colonyId], references: [id], onDelete: Cascade)
+  sender    String   // Username of the sender
+  message   String
+  createdAt DateTime @default(now())
+}
