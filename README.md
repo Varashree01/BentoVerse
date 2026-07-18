@@ -82,13 +82,33 @@ The experience combines immersive visualization, AI assistance, and prediction m
 
 ---
 
-# 🖼 Screenshots
+## 🖼️ Screenshots
 
-> Add screenshots after deployment.
+Explore BentoVerse's immersive 3D spatial operating system through different sports ecosystems.
 
-| Home | Prediction |
-|------|------------|
-| ![](docs/home.png) | ![](docs/prediction.png) |
+<table align="center">
+<tr>
+<td align="center" width="50%">
+
+### 🏏 Cricket System
+
+<img src="./src/Cricket_system.png" alt="Cricket System" width="100%"/>
+
+Navigate through the Cricket universe with tournaments, matches, and prediction markets visualized in 3D.
+
+</td>
+
+<td align="center" width="50%">
+
+### ⚽ Football System
+
+<img src="./src/football_system.png" alt="Football System" width="100%"/>
+
+Explore football leagues as planets, matches as moons, and prediction markets as satellites.
+
+</td>
+</tr>
+</table>
 
 ---
 
