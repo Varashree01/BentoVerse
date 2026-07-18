@@ -271,12 +271,13 @@ function mapDuelToSatellite(duel: BentoDuel): SatelliteData {
     poolYes: option0Usdc,
     poolNo: option1Usdc,
     liquidity: totalPool,
-    volume: Number(duel.totalBetAmountUsdc ?? duel.totalBetAmountUSDC ?? duel.totalBetAmount ?? totalPool),
-    status: isResolved ? "RESOLVED" : isCancelled ? "PENDING" : "ACTIVE",
+    volume: Number(duel.totalBetAmountUsdc ?? duel.totalBetAmount ?? totalPool),
+    status: isResolved ? "RESOLVED" : !isCancelled ? "ACTIVE" : "PENDING",
     winner: isResolved
       ? duel.winner === 0
         ? "YES"
         : "NO"
       : undefined,
+    collateralMode: (duel.collateralMode as "usdc" | "credits") ?? "credits",
   };
 }

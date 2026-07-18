@@ -6,10 +6,6 @@ export async function GET() {
     const baseUrl = process.env.BENTO_URL;
     const apiKey = process.env.BENTO_API_KEY;
 
-    console.log("========== BENTO DEBUG ==========");
-    console.log("BENTO_URL:", baseUrl);
-    console.log("API KEY EXISTS:", !!apiKey);
-
     if (!baseUrl || !apiKey) {
       return NextResponse.json(
         {
@@ -21,8 +17,6 @@ export async function GET() {
       );
     }
 
-    console.log("Creating SDK...");
-
     const sdk = createBentoSdk({
       baseUrl,
       headers: {
@@ -31,36 +25,48 @@ export async function GET() {
       auth: walletAuthProvider(() => ({})),
     });
 
-    console.log("SDK CREATED");
+    const PAGE_SIZE = 100;
+    let page = 1;
+    let hasMore = true;
+    const allDuels: unknown[] = [];
 
-    console.log("Calling sdk.public.duels.list()...");
+    while (hasMore) {
+      const res = await sdk.public.duels.list({ page, limit: PAGE_SIZE });
 
-    const response = await sdk.public.duels.list({
-      page: 1,
-      limit: 5,
-    });
+      if (!res?.data?.length) {
+        break;
+      }
 
-    console.log("SUCCESS");
-    console.dir(response, { depth: null });
+      allDuels.push(...res.data);
 
-    return NextResponse.json(response);
-  } catch (err: any) {
-    console.error("============== ERROR ==============");
-    console.error(err);
-
-    if (err?.cause) {
-      console.error("CAUSE:");
-      console.error(err.cause);
+      const pagination = res.pagination;
+      if (!pagination?.hasMore) {
+        hasMore = false;
+      } else {
+        page += 1;
+      }
     }
 
-    console.error("STACK:");
-    console.error(err?.stack);
+    return NextResponse.json({
+      duels: allDuels,
+      total: allDuels.length,
+      fetchedAt: new Date().toISOString(),
+    });
+  } catch (err: unknown) {
+    console.error("============== ERROR IN GET MARKETS ==============");
+    console.error(err);
+
+    const errorInstance = err as Error & { cause?: unknown };
+
+    if (errorInstance?.cause) {
+      console.error("CAUSE:");
+      console.error(errorInstance.cause);
+    }
 
     return NextResponse.json(
       {
-        error: err?.message,
-        cause: String(err?.cause),
-        stack: err?.stack,
+        error: errorInstance?.message || "Failed to fetch markets",
+        cause: String(errorInstance?.cause || ""),
       },
       { status: 500 }
     );

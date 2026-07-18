@@ -23,6 +23,7 @@ export interface SatelliteData {
   userAmount?: number;
   status: "ACTIVE" | "PENDING" | "RESOLVED";
   winner?: "YES" | "NO";
+  collateralMode?: "usdc" | "credits";
 }
 
 export interface MoonData {
@@ -251,11 +252,14 @@ export const useUniverseStore = create<UniverseState>((set, get) => ({
       });
       if (response.ok) {
         const data = await response.json();
-        // balance field from sdk.user.polymarket.getBalance() — accept any numeric field
+        // balance field from sdk.user.polymarket.getBalance() — accept any numeric or string field
         const reported =
           typeof data.balance === "number" ? data.balance
+          : typeof data.balance === "string" ? parseFloat(data.balance)
           : typeof data.credits === "number" ? data.credits
+          : typeof data.credits === "string" ? parseFloat(data.credits)
           : typeof data.usdcBalance === "number" ? data.usdcBalance
+          : typeof data.usdcBalance === "string" ? parseFloat(data.usdcBalance)
           : 0;
         set({ walletBalance: reported });
       }

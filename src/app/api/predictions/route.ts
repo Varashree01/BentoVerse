@@ -64,6 +64,7 @@ export async function POST(req: Request) {
       sharesOut: shares_out,
       minSharesOut: min_shares_out,
       slippageBps: 100,
+      collateralMode: isUsdc ? "usdc" : "credits",
     });
 
     if (betRes.kind !== "accepted") {

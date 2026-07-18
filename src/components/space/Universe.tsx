@@ -523,22 +523,41 @@ const PlanetNode = React.memo(function PlanetNode({
         }}
       >
         <sphereGeometry args={[0.7, 32, 32]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           color={planet.color}
-          wireframe={true}
           transparent={true}
-          opacity={0.7}
+          opacity={0.55}
+          roughness={0.05}
+          metalness={0.1}
+          transmission={0.85}
+          thickness={0.6}
+          ior={1.45}
+          clearcoat={1.0}
+          clearcoatRoughness={0.1}
           emissive={planet.color}
-          emissiveIntensity={hovered || isSelected ? 0.8 : 0.2}
+          emissiveIntensity={hovered || isSelected ? 1.0 : 0.4}
         />
+        
+        {/* Telemetry shield grid (subtle futuristic wireframe grid) */}
+        <mesh scale={1.02}>
+          <sphereGeometry args={[0.7, 16, 16]} />
+          <meshBasicMaterial
+            color={planet.color}
+            wireframe={true}
+            transparent={true}
+            opacity={0.15}
+          />
+        </mesh>
         
         {/* Core solid sphere */}
         <mesh>
           <sphereGeometry args={[0.55, 16, 16]} />
           <meshStandardMaterial
-            color="#090d16"
-            roughness={0.2}
-            metalness={0.85}
+            color="#080c18"
+            roughness={0.15}
+            metalness={0.95}
+            emissive={planet.color}
+            emissiveIntensity={0.1}
           />
         </mesh>
 

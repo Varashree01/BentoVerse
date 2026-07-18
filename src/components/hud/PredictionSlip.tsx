@@ -104,7 +104,7 @@ export function PredictionSlip() {
           duelId: sat.id,
           choice,
           amount: stakeNum,
-          collateralMode: "credits",
+          collateralMode: sat.collateralMode || "credits",
           options: ["YES", "NO"],
           duelType: "PREDICTION"
         })
