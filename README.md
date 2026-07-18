@@ -2,100 +2,89 @@
 
 # 🌌 BentoVerse
 
-### A 3D Spatial Operating System for Prediction Markets
+### **A 3D Spatial Operating System for Sports Prediction Markets**
 
-Experience prediction markets as an interactive universe where Sports become Solar Systems, Tournaments become Planets, Matches become Moons, and Markets become Satellites.
+Experience sports prediction markets through an immersive 3D universe where **Sports become Solar Systems, Tournaments become Planets, Matches become Moons, and Prediction Markets become Satellites.**
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js"/>
+  <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js"/>
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react"/>
   <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js"/>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript"/>
   <img src="https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss"/>
-  <img src="https://img.shields.io/badge/Zustand-764ABC?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Bento-Fun-6C5CE7?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Zustand-State%20Management-blueviolet?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Bento-SDK-6C5CE7?style=for-the-badge"/>
 </p>
 
 <p align="center">
-
-<a href="<DEPLOY_LINK>">
-<img src="https://img.shields.io/badge/Live_Demo-Open-00C853?style=for-the-badge"/>
-</a>
-
-<a href="<GITHUB_REPO>">
-<img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github"/>
-</a>
-
+  <a href="https://bento-verse.vercel.app/">
+    <img src="https://img.shields.io/badge/🚀_Live_Demo-Open-success?style=for-the-badge"/>
+  </a>
+  <a href="https://github.com/Varashree01/BentoVerse">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github"/>
+  </a>
 </p>
 
 </div>
 
 ---
 
-# ✨ Overview
+# 🚀 Live Demo
 
-BentoVerse transforms traditional prediction markets into an immersive 3D spatial operating system.
+### 🌐 https://bento-verse.vercel.app/
 
-Instead of scrolling through lists of markets, users navigate a living universe where:
+---
+
+# 📖 Overview
+
+BentoVerse transforms traditional sports prediction markets into an immersive **3D Spatial Operating System**.
+
+Rather than browsing endless tables of predictions, users explore a living universe where every sporting event is represented as a celestial object.
 
 ```
 🌌 Universe
-    │
-    ├── ⚽ Football System
-    │      ├── 🪐 Premier League
-    │      │      ├── 🌕 Arsenal vs Chelsea
-    │      │      │      └── 🛰 Winner Market
-    │
-    ├── 🏏 Cricket System
-    ├── 🏀 Basketball System
-    ├── 🏎 Formula 1 System
-    └── 🎮 Esports System
+      │
+      ├── ⚽ Football System
+      │      ├── 🪐 Premier League
+      │      │      ├── 🌕 Arsenal vs Chelsea
+      │      │      │      └── 🛰 Winner Market
+      │
+      ├── 🏏 Cricket System
+      ├── 🏀 Basketball System
+      ├── 🏎 Formula 1 System
+      └── 🎮 Esports System
 ```
 
-The experience combines immersive visualization, AI assistance, and prediction markets into a futuristic operating system.
+Built using **Next.js**, **Three.js**, **React Three Fiber**, and the **Bento SDK**, BentoVerse delivers a futuristic and intuitive prediction market experience.
 
 ---
 
-# 🚀 Features
+# ✨ Features
 
-✅ 3D Spatial Navigation
-
-✅ Universe → System → Planet → Moon → Satellite hierarchy
-
-✅ Live Bento Prediction Markets
-
-✅ AI Sport Agents
-
-✅ Wallet Authentication
-
-✅ Prediction Slip
-
-✅ Colony Social System
-
-✅ Realtime Market Updates
-
-✅ Responsive HUD
-
-✅ Animated Camera Navigation
-
-✅ Glassmorphism Interface
+- 🌌 Interactive 3D Universe Navigation
+- 🪐 Sports → Tournament → Match → Market hierarchy
+- 🛰 Live Bento Prediction Markets
+- 🤖 AI Sports Assistant
+- 🔐 Wallet Authentication
+- 🎯 Prediction Slip
+- 👥 Colony Social System
+- ⚡ Real-Time Market Updates
+- 🎥 Smooth Camera Navigation
+- 💎 Glassmorphism User Interface
+- 📱 Responsive Design
 
 ---
 
-## 🖼️ Screenshots
+# 🖼️ Screenshots
 
-Explore BentoVerse's immersive 3D spatial operating system through different sports ecosystems.
-
-<table align="center">
+<table>
 <tr>
+
 <td align="center" width="50%">
 
 ### 🏏 Cricket System
 
-<img src="./src/Cricket_system.png" alt="Cricket System" width="100%"/>
-
-Navigate through the Cricket universe with tournaments, matches, and prediction markets visualized in 3D.
-Checkout PNG file in the repo
+<img src="./Cricket_system.png" width="100%" alt="Cricket System"/>
 
 </td>
 
@@ -103,158 +92,209 @@ Checkout PNG file in the repo
 
 ### ⚽ Football System
 
-<img src="./src/football_system.png" alt="Football System" width="100%"/>
-
-Explore football leagues as planets, matches as moons, and prediction markets as satellites.
-Checkout PNG file in the repo
+<img src="./football_system.png" width="100%" alt="Football System"/>
 
 </td>
+
 </tr>
 </table>
 
 ---
 
-# 🛠 Tech Stack
-
-| Frontend | Backend | Graphics |
-|-----------|----------|----------|
-| Next.js | Bento SDK | Three.js |
-| React | API Routes | React Three Fiber |
-| TypeScript | Wallet Auth | Drei |
-| Tailwind CSS | JWT | GLSL |
-| Zustand | Realtime | WebGL |
-
----
-
-# 🏗 Architecture
+# 🏗️ System Architecture
 
 ```
 Universe
-
-   ↓
-
+      │
+      ▼
 Sport System
-
-   ↓
-
+      │
+      ▼
 Tournament Planet
-
-   ↓
-
+      │
+      ▼
 Match Moon
-
-   ↓
-
+      │
+      ▼
 Prediction Market Satellite
 ```
 
 ---
 
-# ⚙ Project Structure
+# ⚙️ Tech Stack
 
-```
-src/
+| Category | Technologies |
+|----------|--------------|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS |
+| Graphics | Three.js, React Three Fiber, Drei |
+| State Management | Zustand |
+| Backend | Next.js API Routes |
+| Prediction Engine | Bento SDK |
+| Database | Prisma ORM |
+| Authentication | Wallet Integration |
+| Deployment | Vercel |
 
- ├── app/
- ├── components/
- │      ├── canvas/
- │      ├── hud/
- │      └── space/
- │
- ├── lib/
- ├── store/
- ├── data/
- ├── styles/
- └── api/
+---
+
+# 📂 Project Structure
+
+```text
+BentoVerse
+│
+├── public/
+├── prisma/
+├── src/
+│   ├── app/
+│   ├── components/
+│   │   ├── canvas/
+│   │   ├── hud/
+│   │   └── space/
+│   ├── data/
+│   ├── lib/
+│   ├── store/
+│   └── styles/
+│
+├── Cricket_system.png
+├── football_system.png
+├── package.json
+└── README.md
 ```
 
 ---
 
 # 🧠 Core Components
 
-- Spatial Navigation Engine
-- Universe Store (Zustand)
-- Bento Mapper
-- Prediction Engine
-- Wallet Authentication
-- Colony Console
-- AI Agent Terminal
-- Realtime Market Sync
+- 🌌 Spatial Navigation Engine
+- 🛰 Universe State Manager (Zustand)
+- 🎯 Prediction Engine
+- 📊 Bento Market Mapper
+- 🤖 AI Sports Assistant
+- 👥 Colony Social System
+- 🔐 Wallet Authentication
+- ⚡ Real-Time Market Synchronization
 
 ---
 
-# 🌐 Live Data
+# 🔗 Bento SDK Integration
 
-BentoVerse connects to the official Bento SDK.
+BentoVerse integrates with the Bento SDK to provide:
 
-Features include:
-
-- Live prediction markets
-- Wallet authentication
-- Market updates
-- Prediction placement
-- Realtime synchronization
+- Live Prediction Markets
+- Wallet Authentication
+- Portfolio Information
+- Market Discovery
+- Prediction Placement
+- Real-Time Market Synchronization
 
 ---
 
 # 💻 Installation
 
+Clone the repository.
+
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/Varashree01/BentoVerse.git
+```
 
+Move into the project directory.
+
+```bash
 cd BentoVerse
+```
 
+Install dependencies.
+
+```bash
 npm install
+```
 
+Run the development server.
+
+```bash
 npm run dev
+```
+
+Open your browser.
+
+```
+http://localhost:3000
 ```
 
 ---
 
 # 🔑 Environment Variables
 
-Create a `.env.local`
+Create a `.env.local` file.
 
 ```env
 BENTO_URL=YOUR_BENTO_URL
 
 BENTO_API_KEY=YOUR_API_KEY
+
+NEXT_PUBLIC_BENTO_API_KEY=YOUR_PUBLIC_KEY
 ```
 
 ---
 
-# 📈 Future Improvements
+# 🚀 Deployment
 
-- Voice Navigation
-- Multiplayer Universe
-- VR Mode
-- Mobile Companion
-- AI Market Forecasting
-- Portfolio Analytics
-- Personalized Agents
+The application is deployed on **Vercel**.
+
+### 🌐 https://bento-verse.vercel.app/
+
+---
+
+# 🛣️ Roadmap
+
+- 🎙️ Voice Navigation
+- 🥽 VR Experience
+- 👥 Multiplayer Universe
+- 📱 Mobile Companion App
+- 🤖 Personalized AI Agents
+- 📊 Portfolio Analytics
+- 📈 AI Market Forecasting
 
 ---
 
 # 🤝 Contributing
 
-Contributions, ideas, and feature requests are welcome.
+Contributions, suggestions, and feature requests are always welcome.
 
-Feel free to open an issue or submit a pull request.
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
 
 ---
 
 # 📄 License
 
-MIT License
+This project is licensed under the **MIT License**.
+
+---
+
+# 🙏 Acknowledgements
+
+Special thanks to the technologies that power BentoVerse.
+
+- Next.js
+- React
+- Three.js
+- React Three Fiber
+- Tailwind CSS
+- Zustand
+- Prisma
+- Bento SDK
+- Vercel
 
 ---
 
 <div align="center">
 
-Made with ❤️ using
+### ⭐ If you found BentoVerse interesting, consider giving the repository a star!
 
-Next.js • Three.js • React Three Fiber • Bento SDK
-
-⭐ Star the repository if you like the project!
+**Built with ❤️ by Varashree H A**
 
 </div>
