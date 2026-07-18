@@ -8,12 +8,15 @@ export interface BentoDuel {
   duelId: string;
   category: string | null;
   betString: string;
+  startTime?: number | null;
   description?: string | null;
   totalBetAmount: string | number;
   totalBetAmountUsdc?: string | number;
-  status: string;
+  totalBetAmountUSDC?: string | number;
+  status: number | string;
   tags?: string[];
   leagueId?: string | null;
+  parentMarketId?: string | null;
   // parentMarketId is null in all current live Bento data — no child duel logic needed
   options?: string[];
   collateralMode?: string;
@@ -21,7 +24,7 @@ export interface BentoDuel {
     option0?: { usdcAmount?: string | number };
     option1?: { usdcAmount?: string | number };
   } | null;
-  winnerIndex?: number;
+  winner?: number;
 }
 
 /**
@@ -185,7 +188,9 @@ export function mapDuelsToUniverse(duels: BentoDuel[]): SystemData[] {
         return {
           id: `moon-${duel.duelId}`,
           name: duel.betString ?? "Market",
-          date: new Date().toLocaleDateString(),
+          date: duel.startTime
+            ? new Date(Number(duel.startTime) * 1000).toLocaleString()
+            : "Schedule unavailable",
           satellites: [mapDuelToSatellite(duel)],
           position: moonPos,
         };
@@ -246,16 +251,16 @@ function mapDuelToSatellite(duel: BentoDuel): SatelliteData {
   const option1Usdc = Number(duel.liquidityBreakdown?.option1?.usdcAmount ?? 0);
 
   const totalPool = option0Usdc + option1Usdc;
-  let oddsYes = 2.0;
-  let oddsNo = 2.0;
+  let oddsYes = 0;
+  let oddsNo = 0;
 
   if (totalPool > 0) {
-    oddsYes = option0Usdc > 0 ? Number((totalPool / option0Usdc).toFixed(2)) : 20.0;
-    oddsNo = option1Usdc > 0 ? Number((totalPool / option1Usdc).toFixed(2)) : 20.0;
+    oddsYes = option0Usdc > 0 ? Number((totalPool / option0Usdc).toFixed(2)) : 0;
+    oddsNo = option1Usdc > 0 ? Number((totalPool / option1Usdc).toFixed(2)) : 0;
   }
 
-  const isActive = duel.status === "ACTIVE";
-  const isResolved = duel.winnerIndex !== undefined && duel.winnerIndex >= 0;
+  const isResolved = typeof duel.winner === "number" && duel.winner >= 0;
+  const isCancelled = duel.status === 5;
 
   return {
     id: duel.duelId,
@@ -266,10 +271,10 @@ function mapDuelToSatellite(duel: BentoDuel): SatelliteData {
     poolYes: option0Usdc,
     poolNo: option1Usdc,
     liquidity: totalPool,
-    volume: Number(duel.totalBetAmountUsdc ?? duel.totalBetAmount ?? totalPool),
-    status: isResolved ? "RESOLVED" : isActive ? "ACTIVE" : "PENDING",
+    volume: Number(duel.totalBetAmountUsdc ?? duel.totalBetAmountUSDC ?? duel.totalBetAmount ?? totalPool),
+    status: isResolved ? "RESOLVED" : isCancelled ? "PENDING" : "ACTIVE",
     winner: isResolved
-      ? duel.winnerIndex === 0
+      ? duel.winner === 0
         ? "YES"
         : "NO"
       : undefined,

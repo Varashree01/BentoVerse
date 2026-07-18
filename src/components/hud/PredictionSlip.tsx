@@ -23,7 +23,8 @@ export function PredictionSlip() {
   const [stake, setStake] = useState<string>("10");
   const [transmitting, setTransmitting] = useState(false);
   const [txHash, setTxHash] = useState<string | null>(null);
-  const [providerMode, setProviderMode] = useState<"BENTO" | "MOCK" | null>(null);
+  const [providerMode, setProviderMode] = useState<"BENTO" | null>(null);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   
   // AI Insights State
   const [insights, setInsights] = useState<{
@@ -90,6 +91,7 @@ export function PredictionSlip() {
     setTransmitting(true);
     setTxHash(null);
     setProviderMode(null);
+    setSubmissionError(null);
 
     try {
       const response = await fetch("/api/predictions", {
@@ -117,10 +119,8 @@ export function PredictionSlip() {
       setTxHash(result.txHash || null);
       setProviderMode(result.provider || "BENTO");
     } catch (e: unknown) {
-      console.error("Prediction submission failed, reverting to mock confirmation:", e);
-      await placePrediction(stakeNum, choice);
-      setTxHash(`0xmock${Date.now().toString(16)}`);
-      setProviderMode("MOCK");
+      console.error("Prediction submission failed:", e);
+      setSubmissionError(e instanceof Error ? e.message : "Bento rejected the prediction.");
     } finally {
       setTransmitting(false);
     }
@@ -155,7 +155,7 @@ export function PredictionSlip() {
           </h2>
           <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[8px] font-mono uppercase tracking-[0.2em] text-slate-300">
             <span className={`h-1.5 w-1.5 rounded-full ${providerMode === "BENTO" || isConnected ? "bg-emerald-400" : "bg-slate-500"}`}></span>
-            {providerMode === "BENTO" ? "BENTO CONTRACT" : providerMode === "MOCK" ? "SIMULATED FEED" : "BENTO NODE READY"}
+            {providerMode === "BENTO" ? "BENTO CONTRACT" : "BENTO NODE READY"}
           </div>
           <p className="text-[9px] text-slate-400 font-mono mt-1">
             {activePlanet.name} &bull; {activeMoon.name}
@@ -358,6 +358,12 @@ export function PredictionSlip() {
         <div className="text-[9px] text-center font-mono text-emerald-400 bg-emerald-950/15 border border-emerald-500/20 rounded-lg p-2.5 break-all">
           <div className="font-bold mb-0.5">TRANSACTION BROADCASTED</div>
           Tx: <span className="text-slate-200">{txHash}</span>
+        </div>
+      )}
+
+      {submissionError && (
+        <div className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-2.5 text-center font-mono text-[9px] text-rose-300">
+          {submissionError}
         </div>
       )}
 

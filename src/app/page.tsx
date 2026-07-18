@@ -11,6 +11,7 @@ import ColoniesConsole from "@/components/hud/ColoniesConsole";
 import ConstellationOverlay from "@/components/hud/ConstellationOverlay";
 import { Terminal } from "lucide-react";
 import type { BentoDuel } from "@/lib/bentoMapper";
+import { DEMO_DUELS } from "@/data/demoDuels";
 
 const SpaceViewport = dynamic(
   () => import("@/components/canvas/SpaceViewport"),
@@ -65,19 +66,21 @@ export default function Home() {
     void useUniverseStore.getState().initializeWallet();
 
     // 2. Initial full fetch — all live duels via paginated SDK calls
-    void fetchAllDuels().then(duels => {
-      if (duels.length > 0) {
-        console.log(`BentoVerse: Loaded ${duels.length} live duels`);
-        setDynamicSystems(duels);
-      }
-    });
+    void fetchAllDuels().then((duels) => {
+  if (duels.length > 0) {
+    console.log(`BentoVerse: Loaded ${duels.length} live duels`);
+    setDynamicSystems(duels);
+  } else {
+    console.warn("Bento API unavailable. Loading demo universe...");
+    setDynamicSystems(DEMO_DUELS);
+  }
+});
 
     // 3. Realtime updates via official SDK.
     // createBentoSdk exposes sdk.realtime which is already a RealtimeClient instance.
     // RealtimeClientConfig takes only baseUrl (no apiKey field in type).
     const sdk = createBentoSdk({
       baseUrl: "https://internal-server.bento.fun",
-      headers: { "x-builder-api-key": process.env.NEXT_PUBLIC_BENTO_API_KEY ?? "" },
       auth: walletAuthProvider(() => ({})),
     });
 

@@ -212,7 +212,7 @@ export const useUniverseStore = create<UniverseState>((set, get) => ({
       const address = account.address;
       const ts = String(Math.floor(Date.now()));
       
-      const message = `Bento.fun Login\nTimestamp: ${ts}\nWallet: ${address}`;
+      const message = `Bento.fun Login\n Timestamp: ${ts}\n Wallet: ${address}`;
       const signature = await account.signMessage({ message });
 
       const response = await fetch("/api/bento/auth", {

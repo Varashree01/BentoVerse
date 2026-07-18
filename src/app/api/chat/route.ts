@@ -39,11 +39,9 @@ Current contract parameters:
       parts: [{ text: message }]
     };
 
-    // Fallback if no API key is specified (for instant offline/local hackathon runs)
+    // Never fabricate sports analysis when live-model access is unavailable.
     if (!apiKey) {
-      return NextResponse.json({
-        content: getMockResponse(systemName, message, activeMoon)
-      });
+      return NextResponse.json({ error: "AI analysis is not configured." }, { status: 503 });
     }
 
     const typedHistory = history as Array<{ role: string; content: string }>;
@@ -71,9 +69,7 @@ Current contract parameters:
     if (!response.ok) {
       const errText = await response.text();
       console.error("Gemini API Error details:", errText);
-      return NextResponse.json({
-        content: `[System offline] I am experiencing satellite link degradation. Here is my backup calculation: ` + getMockResponse(systemName, message, activeMoon)
-      });
+      return NextResponse.json({ error: "AI analysis is temporarily unavailable." }, { status: 502 });
     }
 
     const data = await response.json();
@@ -85,29 +81,4 @@ Current contract parameters:
     const errMessage = error instanceof Error ? error.message : "Error communicating with AI core.";
     return NextResponse.json({ error: errMessage }, { status: 500 });
   }
-}
-
-// Custom sports logic fallback generator for hackathon local runs
-function getMockResponse(systemName: string, query: string, activeMoon: { name: string } | null): string {
-  const q = query.toLowerCase();
-
-  if (systemName.includes("Cricket")) {
-    if (q.includes("rain") || q.includes("weather")) {
-      return "Rain forecast is currently showing a 40% probability of interruption. If the match is shortened, expect spin rates to decrease and chasing teams to have an edge under DLS calculations. Keep an eye on the 'Total runs' satellite.";
-    }
-    if (q.includes("odds") || q.includes("who") || q.includes("win")) {
-      const match = activeMoon ? activeMoon.name : "the upcoming IPL clash";
-      return `The winner satellite pool is heavily backing Mumbai in ${match} with 60% of total staked tokens, resulting in 1.65x odds. However, Chennai's batting depth makes their 2.30x underdog position highly attractive if they win the toss.`;
-    }
-    return "GullyBot online. The pitch looks dry, offering spin assistance. Staking Yes on 'Total runs > 340.5' seems to be the consensus choice in the current orbit.";
-  }
-
-  if (systemName.includes("Football")) {
-    if (q.includes("lineup") || q.includes("tactic") || q.includes("injury")) {
-      return "Arsenal is maintaining a 4-3-3 setup, but with key winger updates. Chelsea is vulnerable on transition counters. Backing Goal volumes above 2.5 is trending high in the satellite rings.";
-    }
-    return "GafferAI telemetry indicates a wet pitch in London. Wet pitches speed up ball travel, increasing shots from distance. The odds for over 2.5 goals are sitting at 1.70x.";
-  }
-
-  return "ViperAI logged. Sentinels has shown strong map selection statistics on Haven. Fnatic is the favorite at 1.95x, but backing Sentinels in pistol rounds could hedge your position.";
 }
